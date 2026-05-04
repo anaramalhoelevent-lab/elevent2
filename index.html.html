@@ -1,0 +1,858 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --actv-black: #1a1916;
+    --actv-off: #f5f3ef;
+    --actv-gray: #8a8880;
+    --actv-mid: #d4d1cb;
+    --actv-accent: #2c2b28;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .doc {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--actv-black);
+    background: var(--actv-off);
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .cover {
+    background: var(--actv-black);
+    color: var(--actv-off);
+    padding: 72px 56px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border: 0.5px solid rgba(245,243,239,0.08);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: 60px;
+    width: 180px; height: 180px;
+    border: 0.5px solid rgba(245,243,239,0.05);
+    border-radius: 50%;
+  }
+
+  .cover-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 48px;
+  }
+
+  .cover-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 88px;
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,243,239,0.5);
+    margin-bottom: 56px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    border-top: 0.5px solid rgba(245,243,239,0.12);
+    padding-top: 28px;
+  }
+
+  .meta-item { }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 4px;
+  }
+  .meta-value {
+    font-size: 13px;
+    color: rgba(245,243,239,0.7);
+    font-weight: 300;
+  }
+
+  .body {
+    padding: 0 56px 80px;
+    background: var(--actv-off);
+  }
+
+  .chapter {
+    padding-top: 72px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--actv-mid);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+
+  .chapter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--actv-gray);
+    font-style: italic;
+    min-width: 20px;
+  }
+
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--actv-black);
+    letter-spacing: -0.01em;
+  }
+
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+
+  .prose {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--actv-accent);
+    margin-bottom: 20px;
+  }
+
+  .prose strong {
+    font-weight: 500;
+    color: var(--actv-black);
+  }
+
+  .pullquote {
+    border-left: 2px solid var(--actv-black);
+    padding: 20px 28px;
+    margin: 36px 0;
+    background: rgba(26,25,22,0.04);
+  }
+
+  .pullquote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--actv-black);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border: 0.5px solid var(--actv-black);
+    color: var(--actv-black);
+    text-transform: uppercase;
+  }
+
+  .tag.filled {
+    background: var(--actv-black);
+    color: var(--actv-off);
+  }
+
+  .tag.muted {
+    border-color: var(--actv-mid);
+    color: var(--actv-gray);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 28px 0;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin: 28px 0;
+  }
+
+  .card {
+    background: #fff;
+    border: 0.5px solid var(--actv-mid);
+    padding: 24px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .card-body {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--actv-accent);
+  }
+
+  .competitor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .comp-card {
+    border: 0.5px solid var(--actv-mid);
+    padding: 20px 22px;
+  }
+
+  .comp-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--actv-black);
+  }
+
+  .comp-type {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 10px;
+  }
+
+  .comp-body {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--actv-accent);
+  }
+
+  .comp-weakness {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--actv-mid);
+    font-size: 12px;
+    color: var(--actv-gray);
+    font-style: italic;
+  }
+
+  .scale-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 16px;
+    margin: 14px 0;
+  }
+
+  .scale-label {
+    font-size: 12px;
+    color: var(--actv-gray);
+  }
+
+  .scale-label.right { text-align: right; }
+
+  .scale-bar {
+    height: 2px;
+    background: var(--actv-mid);
+    position: relative;
+  }
+
+  .scale-dot {
+    position: absolute;
+    top: -5px;
+    width: 12px;
+    height: 12px;
+    background: var(--actv-black);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .voice-example {
+    background: #fff;
+    border: 0.5px solid var(--actv-mid);
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .voice-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--actv-gray);
+    margin-bottom: 10px;
+  }
+
+  .voice-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--actv-black);
+  }
+
+  .voice-no {
+    font-size: 13px;
+    color: var(--actv-gray);
+    margin-top: 8px;
+    font-weight: 300;
+    text-decoration: line-through;
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--actv-mid);
+    margin: 48px 0;
+  }
+
+  .full-dark {
+    background: var(--actv-black);
+    color: var(--actv-off);
+    padding: 48px 56px;
+    margin: 48px -56px;
+  }
+
+  .full-dark .prose {
+    color: rgba(245,243,239,0.7);
+  }
+
+  .full-dark .section-title {
+    color: var(--actv-gray);
+  }
+
+  .full-dark .pullquote {
+    border-left-color: var(--actv-off);
+    background: rgba(245,243,239,0.04);
+  }
+
+  .full-dark .pullquote p {
+    color: var(--actv-off);
+  }
+
+  .manifesto-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--actv-off);
+    margin-bottom: 4px;
+  }
+
+  .manifesto-line.dim {
+    color: rgba(245,243,239,0.3);
+  }
+
+  .footer {
+    background: var(--actv-black);
+    padding: 32px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: rgba(245,243,239,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--actv-gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .cover { padding: 48px 28px 40px; }
+    .cover-brand { font-size: 56px; }
+    .body { padding: 0 28px 60px; }
+    .two-col, .three-col, .competitor-grid { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 20px; }
+    .full-dark { padding: 40px 28px; margin: 40px -28px; }
+    .footer { padding: 24px 28px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+
+<div class="doc">
+
+  <div class="cover">
+    <div class="cover-label">Documento estratégico de branding — uso interno</div>
+    <div class="cover-brand">ACTV</div>
+    <div class="cover-sub">Plataforma de marca & identidade visual</div>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Categoria</div>
+        <div class="meta-value">Moda feminina / athleisure</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Mercado</div>
+        <div class="meta-value">Brasil — mulheres urbanas 30–50a</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Revisão</div>
+        <div class="meta-value">Maio 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- CAP 01 -->
+    <div class="chapter">
+      <span class="chapter-num">01</span>
+      <span class="chapter-title">Visão geral da marca</span>
+    </div>
+
+    <p class="prose">A ACTV é uma marca brasileira de moda feminina construída sobre uma premissa direta: roupas que funcionam para a vida real, não para uma vida organizada por ocasião. Seu portfólio cobre desde básicos do dia a dia até peças de athleisure — conjuntos, calças, tops e casacos que transitam entre o treino, a rua e o descanso sem exigir troca, replanejamento ou esforço de combinação.</p>
+
+    <p class="prose">O nome ACTV — abreviatura de <strong>active</strong> — não carrega o peso de uma palavra inteira nem se apoia em nenhum descritor explicativo. Funciona como um sistema tipográfico próprio: curto, identificável, com personalidade visual latente. A marca ainda não tem cara definida, e este documento existe para mudar isso. Há uma data marcada — 30 de maio de 2026 — para a estreia da nova identidade, e a urgência é calibrada: normal, o que significa que há tempo para fazer certo.</p>
+
+    <p class="prose">A marca nasceu em São Paulo, vende principalmente via loja física e canais sociais, e está em um momento de transição deliberada: de marca sem sistema visual para marca com posicionamento claro, estética coesa e linguagem própria. O movimento não é de rebranding de crise — é uma decisão de profissionalização para um negócio que já existe, já tem cliente e já tem ponto de vista. O que falta é que a identidade externe isso.</p>
+
+    <div class="pullquote">
+      <p>"Moderna, elegante, atemporal." É assim que o fundador quer que as pessoas descrevam a ACTV. Três palavras sem hierarquia entre si — e nenhuma delas é fácil de entregar de forma simultânea.</p>
+    </div>
+
+    <p class="prose">Essa tríade define o desafio central do projeto: modernidade sugere atualidade e relevância; elegância sugere refinamento e contenção; atemporalidade sugere resistência à moda como sistema. As três juntas só funcionam se a marca encontrar o ponto de equilíbrio entre presença e discrição — e é exatamente aí que está a oportunidade.</p>
+
+    <!-- CAP 02 -->
+    <div class="chapter">
+      <span class="chapter-num">02</span>
+      <span class="chapter-title">Propósito e posicionamento</span>
+    </div>
+
+    <p class="prose">O propósito da ACTV não é vender roupa. É devolver inteireza para mulheres que cansaram de ter um armário cheio e nada para vestir. Esse é o problema que a marca resolve — um problema que a indústria da moda criou e perpetua ativamente, seja pela multiplicação de micro-temporadas, pela lógica de peças de ocasião ou pela separação artificial entre roupa esportiva e roupa social.</p>
+
+    <p class="prose">O território que a ACTV ocupa pode ser nomeado como <strong>"vestuário organizado pela vida, não por ocasião."</strong> Não é athleisure no sentido de marca de academia com pretensão de rua. Não é moda casual com toque esportivo. É outra coisa: peças pensadas para o fluxo real do dia — que começam no treino, passam pelo mercado, chegam ao almoço e encerram na varanda — sem exigir que a mulher pare para se trocar ou planejar.</p>
+
+    <div class="tag-row">
+      <span class="tag filled">Vestuário organizado pela vida</span>
+      <span class="tag">Minimalismo funcional</span>
+      <span class="tag">Atemporalidade ativa</span>
+      <span class="tag">Presença sem esforço</span>
+    </div>
+
+    <p class="prose">O posicionamento de preço é <strong>premium acessível</strong>, com ticket médio entre R$201 e R$350. Essa faixa é estratégica: acima do fast-fashion, mas abaixo das marcas aspiracionais inacessíveis. É o espaço onde qualidade percebida e viabilidade de consumo regular coexistem — o que importa para uma cliente que compra por desejo e praticidade, não por impulso de tendência.</p>
+
+    <div class="section-title">O job to be done</div>
+
+    <p class="prose">A cliente da ACTV não está comprando roupa. Ela está comprando <strong>tempo de volta</strong> e <strong>decisões a menos</strong>. O job to be done real é: permitir que ela se vista bem sem precisar planejar, combinar obsessivamente ou separar o guarda-roupa em gavetas de ocasião. A compra acontece por desejo — de se sentir bonita, presente, coerente — mas também por praticidade: ela quer looks que se encaixam naturalmente no movimento do dia.</p>
+
+    <!-- CAP 03 -->
+    <div class="chapter">
+      <span class="chapter-num">03</span>
+      <span class="chapter-title">Filosofia de produto</span>
+    </div>
+
+    <p class="prose">A lógica de produto da ACTV parte de uma rejeição consciente a dois extremos que dominam o mercado: o excesso de tendências das marcas de giro rápido e a funcionalidade sem beleza das marcas esportivas de massa. O produto da ACTV não precisa gritar estilo nem se justificar como roupa técnica. Ele existe em um território mais raro — o da peça que é esteticamente limpa e funcionalmente competente ao mesmo tempo.</p>
+
+    <p class="prose">Os carros-chefe da marca são <strong>conjuntos</strong> — o produto que mais diretamente entrega o que a marca promete. Um conjunto elimina a decisão de combinação. Ele é, em si, um argumento contra a fragmentação do guarda-roupa. É também o produto que melhor demonstra consistência de estética, qualidade de construção e identidade visual aplicada — etiqueta, modelagem, caimento, cor: tudo fala ao mesmo tempo.</p>
+
+    <p class="prose">O estilo predominante da marca combina <strong>minimalismo com elegância urbana</strong>. Sem ornamentação excessiva, sem estampas que datem a peça, sem detalhes que a aprisionem em uma estação. A escolha por paleta cromática restrita — preto, cinza, off-white — não é conservadorismo: é uma decisão estratégica que maximiza a vida útil de cada peça no guarda-roupa da cliente e amplia o potencial de combinação.</p>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-label">Estilo</div>
+        <div class="card-title">Minimalista e urbano</div>
+        <div class="card-body">Sem tendência sazonal. Estética que resiste ao tempo e à rotatividade de coleção.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Ocasião</div>
+        <div class="card-title">Dia a dia e movimento</div>
+        <div class="card-body">Treino, rua, trabalho, descanso. Uma peça, múltiplos contextos.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Diferencial</div>
+        <div class="card-title">Qualidade e preço competitivo</div>
+        <div class="card-body">Construção que justifica o valor sem precisar ostentar. O tecido fala por si.</div>
+      </div>
+    </div>
+
+    <p class="prose">A marca não compete por variedade — compete por coerência. Uma coleção menor, mais coesa e com maior capacidade de combinação interna é mais poderosa do que um catálogo extenso de peças desconexas. Essa é a filosofia que orienta tanto o desenvolvimento de produto quanto a curadoria visual da marca.</p>
+
+    <!-- CAP 04 -->
+    <div class="chapter">
+      <span class="chapter-num">04</span>
+      <span class="chapter-title">Público-alvo detalhado</span>
+    </div>
+
+    <p class="prose">A cliente da ACTV tem entre 30 e 50 anos, vive em ambiente urbano e passou por um ponto de virada silencioso com a moda: ela deixou de se interessar por tendências. Não por descuido — ao contrário. É uma mulher com vida construída, agenda densa e critério de compra apurado. Ela sabe o que fica bem nela, não tem tempo para o oposto e não sente mais prazer em montar looks que exijam planejamento.</p>
+
+    <p class="prose">Profissionalmente ativa, ela é independente financeiramente e compra roupa com duas motivações simultâneas: desejo de se sentir bem e necessidade de praticidade no dia a dia. Não é uma consumidora de moda no sentido performático — ela não segue lançamentos, não salva looks de influenciadora para replicar e não organiza o guarda-roupa por estação. Ela organiza por uso: o que serve para o trabalho, o que vai para a academia e o que ela veste no fim de semana.</p>
+
+    <div class="pullquote">
+      <p>Ela não tem um armário vazio. Tem um armário cheio de peças que não conversam entre si — e é isso que a esgota.</p>
+    </div>
+
+    <p class="prose">O perfil de consumo dela inclui marcas que equilibram estética e funcionalidade — ela circula pelo universo de marcas como as referenciadas no briefing: Lelis, Cruise, Ana Meyer, Lilly Sarti, Leg Style. Todas com identidade visual definida, posicionamento claro e produto com acabamento acima da média. Ela reconhece qualidade, valoriza consistência e desconfia de genérico.</p>
+
+    <p class="prose">Ela não quer ser chamada de "linda" ou "miga". Quer ser tratada como adulta — com linguagem direta, sem infantilização e sem o tom aspiracional exagerado que a moda frequentemente usa para criar desejo. Ela já tem desejo. O que ela precisa é de uma marca que entenda sua vida e entregue produto à altura disso.</p>
+
+    <div class="section-title">Perfil comportamental</div>
+
+    <div class="two-col">
+      <div>
+        <p class="prose"><strong>Compra por desejo e praticidade:</strong> não é compulsiva, não é caçadora de promoção. Compra quando a peça resolve algo — quando vê um conjunto que ela já consegue imaginar em três contextos diferentes do dia.</p>
+        <p class="prose"><strong>Presença no Instagram e WhatsApp:</strong> são os canais mais relevantes da jornada de descoberta e decisão. Ela consome conteúdo visual, salva referências, pesquisa antes de comprar e prefere marcas com feed coeso a marcas com muito conteúdo sem identidade.</p>
+      </div>
+      <div>
+        <p class="prose"><strong>Valoriza atendimento e experiência:</strong> loja física ainda é relevante, especialmente para sentir o tecido e verificar o caimento. A embalagem, a etiqueta e o pós-compra fazem parte da percepção de valor.</p>
+        <p class="prose"><strong>Clima como variável de consumo:</strong> moradora de São Paulo, ela conhece o calor intenso e a variação brusca de temperatura. Tecidos que respiram, modelos que não amarrotam e peças que funcionam em diferentes condições climáticas são diferenciais reais, não discurso.</p>
+      </div>
+    </div>
+
+    <!-- CAP 05 -->
+    <div class="chapter">
+      <span class="chapter-num">05</span>
+      <span class="chapter-title">Análise competitiva</span>
+    </div>
+
+    <p class="prose">A ACTV opera em um mercado com fronteiras pouco definidas — o que é, ao mesmo tempo, o problema e a oportunidade. O território do athleisure feminino no Brasil ainda não tem um líder de posicionamento claro no segmento premium acessível. As marcas que mais se aproximam atuam em extremos que a ACTV recusa deliberadamente.</p>
+
+    <div class="section-title">Concorrentes diretos e indiretos</div>
+
+    <div class="competitor-grid">
+      <div class="comp-card">
+        <div class="comp-name">Fila / Olympikus</div>
+        <div class="comp-type">Esportivo de massa</div>
+        <div class="comp-body">Dominam o imaginário de funcionalidade esportiva, mas carregam uma estética de performance que não dialoga com o cotidiano urbano sofisticado. O discurso delas é de superação e rendimento — longe do ritmo tranquilo que a ACTV propõe.</div>
+        <div class="comp-weakness">Fraqueza: estética datada, ausência de elegância, público diferente.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">Renner / C&A</div>
+        <div class="comp-type">Fast-fashion de volume</div>
+        <div class="comp-body">Alta acessibilidade de preço e variedade, mas baixa coerência estética e percepção de qualidade limitada. Perpetuam a lógica de coleções sazonais fragmentadas que a ACTV recusa. A cliente da ACTV já passou por essa fase.</div>
+        <div class="comp-weakness">Fraqueza: sem identidade, rotatividade excessiva, qualidade inconsistente.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">Farm / Animale</div>
+        <div class="comp-type">Moda aspiracional</div>
+        <div class="comp-body">Têm identidade forte e produto com acabamento. Porém, Farm opera com estamparia intensa e sazonalidade marcada; Animale sobe no preço e no vocabulário de moda sofisticado que intimida. Nenhuma das duas oferece a neutralidade atemporal da ACTV.</div>
+        <div class="comp-weakness">Fraqueza: acessibilidade restrita, estética datável, vocabulário exclusivo.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">Leg Style / Cruise / Ana Meyer</div>
+        <div class="comp-type">Premium acessível — referências</div>
+        <div class="comp-body">São as referências que a cliente da ACTV já consome — e que o fundador cita como benchmark. Marcas com identidade visual clara, produto de qualidade e posicionamento coerente. A ACTV precisa ter a mesma percepção de valor, com seu próprio ponto de vista.</div>
+        <div class="comp-weakness">Oportunidade: ACTV pode ocupar o ângulo do athleisure dentro desse nível.</div>
+      </div>
+    </div>
+
+    <div class="section-title">Tensão competitiva central</div>
+
+    <p class="prose">A tensão que a ACTV explora é objetiva: o mercado forçou a mulher a escolher entre estilo e conforto. Marcas esportivas entregam conforto com estética de academia. Marcas de moda entregam estilo com desconforto ou inacessibilidade. A ACTV recusa essa dicotomia — e esse recuo é o seu posicionamento.</p>
+
+    <p class="prose">Nenhum concorrente direto ocupa o espaço de <strong>athleisure feminino minimalista com identidade visual sofisticada e preço premium acessível</strong> no Brasil. Esse é o branco no mapa que a marca pode reivindicar — desde que a identidade entregue o que o produto promete.</p>
+
+    <!-- CAP 06 -->
+    <div class="chapter">
+      <span class="chapter-num">06</span>
+      <span class="chapter-title">Diferencial estratégico</span>
+    </div>
+
+    <p class="prose">O diferencial da ACTV não está em uma funcionalidade técnica de produto nem em um preço imbatível. Está em uma posição de sentido: <strong>a marca que devolve o guarda-roupa para a mulher</strong> — em vez de complicá-lo ainda mais.</p>
+
+    <p class="prose">Enquanto a indústria da moda lucra com a incompletude — você sempre precisa de mais uma peça, de um complemento, de uma atualização sazonal — a ACTV propõe o inverso. Menos peças. Mais possibilidades. Um guarda-roupa que não exige energia mental para funcionar.</p>
+
+    <p class="prose">Esse diferencial se aplica em três camadas simultâneas:</p>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-label">Camada de produto</div>
+        <div class="card-title">Coerência de coleção</div>
+        <div class="card-body">Peças que combinam entre si naturalmente. Paleta restrita, modelagens complementares, tecidos que respondem bem ao clima brasileiro.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Camada de identidade</div>
+        <div class="card-title">Estética sem ruído</div>
+        <div class="card-body">Visual que não precisa ser explicado. Limpo o suficiente para ser elegante, presente o suficiente para ser reconhecível.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Camada de relação</div>
+        <div class="card-title">Linguagem adulta</div>
+        <div class="card-body">Comunicação direta, sem tutela e sem vocabulário de moda intimidador. Fala com a cliente, não para ela.</div>
+      </div>
+    </div>
+
+    <p class="prose">O conjunto dessas camadas forma o que pode ser chamado de <strong>proposta de inteireza</strong>: a ACTV não vende looks — vende a sensação de ter um guarda-roupa que funciona. Esse é um território emocional e funcional ao mesmo tempo, e é raro no mercado.</p>
+
+    <!-- CAP 07 — personalidade -->
+    <div class="chapter">
+      <span class="chapter-num">07</span>
+      <span class="chapter-title">Personalidade da marca</span>
+    </div>
+
+    <p class="prose">A personalidade da ACTV se organiza a partir de um mapa de atributos cuidadosamente delimitado. O fundador foi preciso ao indicar o que quer e o que rejeita — e essa precisão é o ponto de partida mais confiável para construir uma voz.</p>
+
+    <div class="section-title">O que a marca é</div>
+
+    <div class="tag-row">
+      <span class="tag filled">Sofisticada</span>
+      <span class="tag filled">Moderna</span>
+      <span class="tag filled">Elegante</span>
+      <span class="tag filled">Atemporal</span>
+      <span class="tag filled">Minimalista</span>
+      <span class="tag filled">Urbana</span>
+      <span class="tag filled">Confiante</span>
+      <span class="tag filled">Profissional</span>
+      <span class="tag filled">Próxima</span>
+    </div>
+
+    <div class="section-title">O que a marca não é</div>
+
+    <div class="tag-row">
+      <span class="tag muted">Genérica</span>
+      <span class="tag muted">Cara de barato</span>
+      <span class="tag muted">Exagerada</span>
+      <span class="tag muted">Fria/distante</span>
+      <span class="tag muted">Popular demais</span>
+      <span class="tag muted">Elitista</span>
+      <span class="tag muted">Séria demais</span>
+    </div>
+
+    <p class="prose">Há uma tensão interessante no mapa de rejeições: a marca não quer ser fria nem distante, mas também não quer ser popular demais. Não quer ser séria demais, mas quer ser sofisticada. Isso define muito bem o tom que se busca — <strong>casual e sofisticado</strong>, nas próprias palavras do fundador. Uma combinação que raramente é resolvida com facilidade, porque exige calibração permanente.</p>
+
+    <div class="section-title">Escala de posicionamento de personalidade</div>
+
+    <div style="margin: 24px 0;">
+      <div class="scale-row">
+        <div class="scale-label">Básica</div>
+        <div class="scale-bar"><div class="scale-dot" style="left: 35%"></div></div>
+        <div class="scale-label right">Marcante</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label">Delicada</div>
+        <div class="scale-bar"><div class="scale-dot" style="left: 55%"></div></div>
+        <div class="scale-label right">Forte</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label">Tradicional</div>
+        <div class="scale-bar"><div class="scale-dot" style="left: 72%"></div></div>
+        <div class="scale-label right">Moderna</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label">Luxuosa</div>
+        <div class="scale-bar"><div class="scale-dot" style="left: 45%"></div></div>
+        <div class="scale-label right">Acessível</div>
+      </div>
+    </div>
+
+    <p class="prose">A leitura das escalas confirma o posicionamento: levemente para o lado da presença (não completamente básica), com equilíbrio entre força e delicadeza, clara inclinação para o moderno e posicionada no meio entre luxo e acessibilidade. Esse é o perfil de uma marca que tem personalidade sem intimidar — e que entrega sofisticação sem cobrar pela palavra.</p>
+
+    <!-- CAP 08 — tom de voz -->
+    <div class="chapter">
+      <span class="chapter-num">08</span>
+      <span class="chapter-title">Tom de voz e linguagem</span>
+    </div>
+
+    <p class="prose">A voz da ACTV é a de alguém que sabe o que diz e não precisa convencer ninguém. Não usa exclamações para criar urgência falsa. Não empilha adjetivos para compensar falta de substância. Não adota o vocabulário técnico de moda — não fala em "looks essenciais" ou "it-pieces" — porque a cliente dela não pensa assim.</p>
+
+    <p class="prose">O tom é <strong>direto sem ser seco, próximo sem ser informal, sofisticado sem ser distante</strong>. A marca fala com a cliente como uma igual — não como uma autoridade que ensina, nem como uma amiga que anima. Reconhece a inteligência de quem compra e trata essa inteligência com respeito.</p>
+
+    <p class="prose">Não há uso de "assinatura afetiva" — sem "linda", "miga", "amor". A proximidade da marca é construída pela clareza e pela pertinência do que diz, não por apelidos que infantilizam o relacionamento.</p>
+
+    <div class="section-title">Exemplos de tom aplicado</div>
+
+    <div class="voice-example">
+      <div class="voice-label">Legenda de produto — conjunto</div>
+      <div class="voice-text">Da manhã de treino ao café que esticou até o almoço. Sem troca.</div>
+      <div class="voice-no">❌ Conjunto incrível para usar em qualquer ocasião! Perfeito para o dia a dia e a academia. Corre pegar o seu.</div>
+    </div>
+
+    <div class="voice-example">
+      <div class="voice-label">Apresentação de nova chegada</div>
+      <div class="voice-text">Novas cores. A mesma lógica de sempre: menos decisão, mais dia.</div>
+      <div class="voice-no">❌ Novidades incríveis chegaram! Peças leves e confortáveis para você arrasar todos os dias.</div>
+    </div>
+
+    <div class="voice-example">
+      <div class="voice-label">Descrição de posicionamento — sobre a marca</div>
+      <div class="voice-text">A ACTV existe para quem cansou de separar roupa de academia de roupa de sair. O guarda-roupa não precisa ser um problema.</div>
+      <div class="voice-no">❌ Somos uma marca apaixonada por moda e conforto, criada para mulheres que amam se cuidar e se sentir bem!</div>
+    </div>
+
+    <div class="voice-example">
+      <div class="voice-label">Manifesto curto — peça de comunicação institucional</div>
+      <div class="voice-text">Você não precisa de mais roupa. Precisa de roupa certa. A ACTV não vende peça — devolve o guarda-roupa para você.</div>
+    </div>
+
+    <div class="section-title">Princípios de escrita</div>
+
+    <p class="prose">A escrita da ACTV respeita a tradição gramatical — maiúscula apenas no início de frase e em nomes próprios. Frases completas, sem fragmentação artificial por bullet points em comunicação de marca. Palavras com função: cada adjetivo precisa ser o único possível, não um de uma lista. Evita construções como "leve e confortável" ou "simples e minimalista" — redundâncias que enfraquecem a mensagem ao invés de reforçá-la.</p>
+
+    <p class="prose">O ritmo varia por contexto: legendas são curtas e precisas, textos de apresentação têm densidade moderada, peças de manifesto têm espaço para mais fôlego. O que não varia é o ponto de vista — a marca sempre fala a partir do mesmo lugar.</p>
+
+    <!-- CAP 09 — identidade visual -->
+    <div class="chapter">
+      <span class="chapter-num">09</span>
+      <span class="chapter-title">Direcionamento de identidade visual</span>
+    </div>
+
+    <p class="prose">O fundador chegou ao briefing com decisões claras sobre o visual — o que poupa tempo e protege o projeto de ambiguidades. Há uma paleta definida, preferências de elemento e referências sólidas que apontam para um universo estético coerente.</p>
+
+    <div class="section-title">Paleta cromática</div>
+
+    <p class="prose">A paleta declarada é <strong>preto, cinza e off-white</strong>. Cores berrantes estão explicitamente excluídas. Essa escolha não é limitação — é posição. Uma paleta acromática bem executada tem mais sofisticação do que qualquer combinação de cores vibrantes no segmento premium acessível. Ela também resolve um problema prático: funciona em qualquer contexto de aplicação, de embalagem a feed do Instagram.</p>
+
+    <div style="display: flex; gap: 0; margin: 24px 0; height: 64px; overflow: hidden; border: 0.5px solid var(--actv-mid);">
+      <div style="flex:1; background: #1a1916;"></div>
+      <div style="flex:1; background: #4a4845;"></div>
+      <div style="flex:1; background: #8a8880;"></div>
+      <div style="flex:1; background: #d4d1cb;"></div>
+      <div style="flex:1; background: #f5f3ef;"></div>
+    </div>
+
+    <p class="prose" style="font-size: 12px; color: var(--actv-gray); margin-top: -12px;">Da esquerda para a direita: preto ACTV → carvão → cinza médio → cinza claro → off-white. Paleta base sugerida.</p>
+
+    <div class="section-title">Tipografia</div>
+
+    <p class="prose">As referências visuais indicadas pelo fundador — Lelis, Cruise, Ana Meyer, Lilly Sarti — compartilham uma característica tipográfica: uso de tipografia de nome como elemento principal da identidade, muitas vezes com serifas refinadas ou sans-serifs geométricas de peso leve. O nome ACTV, por ser curto e todo em consoantes, tem potencial de funcionar como logotipo puro — sem símbolo complementar.</p>
+
+    <p class="prose">A preferência declarada é por <strong>tipografia forte — marca "de nome"</strong>, sem símbolo ou monograma. Isso é alinhado com o universo de referências e com a estética minimalista: uma marca que se sustenta pelo nome, sem precisar de ícone para ser reconhecida.</p>
+
+    <div class="section-title">Elementos visuais</div>
+
+    <p class="prose">Os elementos que o fundador escolheu incluem <strong>tipografia forte, linhas e formas geométricas e ícones minimalistas</strong>. O que ele excluiu é igualmente revelador: nada rebuscado, sem elementos figurativos como coroas, flores, corações ou animais, sem dourado excessivo e sem brilho. A identidade deve funcionar a partir da contenção — o detalhe certo, no lugar certo, com espaço ao redor para respirar.</p>
+
+    <div class="section-title">Pontos de contato prioritários</div>
+
+    <div class="two-col">
+      <div>
+        <p class="prose">Os cinco pontos de contato mais críticos para a marca são: <strong>foto de perfil e arroba no Instagram, feed, stories, embalagem/sacola e tag/etiqueta</strong>. Essa lista diz muito sobre onde a identidade precisa funcionar primeiro — e revela que o Instagram é o espaço de maior exposição, enquanto a embalagem e a etiqueta são os momentos em que a percepção de qualidade se consolida no físico.</p>
+      </div>
+      <div>
+        <p class="prose">A loja física existe, tem estilo descrito como clean/minimal e ainda não tem cores totalmente definidas em móveis e paredes. Isso representa uma oportunidade: alinhar o espaço físico à identidade que será criada, especialmente em fachada e vitrine — pontos que precisam de legibilidade e presença a distância.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Referências declaradas</div>
+
+    <p class="prose">As referências positivas citadas — Lelis, Cruise, Ana Meyer, Lilly Sarti, Leg Style e Prada — formam um arco coerente: marcas com identidade visual limpa, fotografia editorial, tipografia protagonista e paleta contida. O denominador comum entre todas é a relação entre respiro e presença: muito espaço em branco, muito ar, mas com marcas que se impõem quando aparecem. A referência à Prada — mesmo como inspiração de universo, não de preço — indica que o fundador tem apetite por uma identidade que vai além do regional e aspira a uma leitura mais ampla de sofisticação.</p>
+
+    <p class="prose">As referências negativas (Valentina Fashion, Planet Girls) apontam para o que precisa ser evitado: estética carregada, uso excessivo de elementos decorativos, paleta colorida sem coerência, tipologia de marca de varejo popular. São marcas que comunicam volume, não qualidade. A distância entre esses dois grupos define com precisão o posicionamento visual que a ACTV precisa habitar.</p>
+
+    <!-- CAP 10 — estratégia -->
+  </div>
+
+  <div class="full-dark">
+    <div class="chapter-title" style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color: rgba(245,243,239,0.9); margin-bottom: 40px; padding-bottom: 16px; border-bottom: 0.5px solid rgba(245,243,239,0.12);">10 — Oportunidade de comunicação</div>
+
+    <div class="manifesto-line">O armário não precisa ser um esforço.</div>
+    <div class="manifesto-line dim">A moda não precisa ser uma escolha entre estilo e conforto.</div>
+    <div class="manifesto-line">A ACTV existe onde essa escolha não existe.</div>
+
+    <div style="height: 48px;"></div>
+
+    <div class="section-title" style="color: var(--actv-gray);">Reposicionamento de categoria</div>
+
+    <p class="prose">A maior oportunidade de comunicação da ACTV não está em falar de produto — está em nomear um problema que a cliente sente mas ainda não soube articular. O guarda-roupa fragmentado, o cansaço de comprar roupa e ainda assim não ter nada para vestir, a fadiga de separar vida em ocasiões: tudo isso é território fértil para uma marca que se posicione como a resposta.</p>
+
+    <p class="prose">A estratégia de comunicação parte de um princípio simples: <strong>não vender moda — propor uma relação diferente com o guarda-roupa</strong>. Isso significa que o conteúdo não mostra looks do dia. Mostra contextos de vida. Não mostra peça isolada. Mostra peça em movimento — no deslocamento, na reunião, no café depois do treino. A narrativa visual é do cotidiano real, não do cotidiano aspiracional de editorial de moda.</p>
+
+    <p class="prose">O Instagram da marca precisa fazer uma coisa antes de qualquer outra: parecer um ponto de vista, não um catálogo. Feed com identidade visual coesa, paleta controlada, espaço para respiro entre os posts e fotografia que privilegia textura, caimento e movimento — não poses estudadas.</p>
+
+    <div class="section-title" style="color: var(--actv-gray);">Eixos de conteúdo</div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0;">
+      <div style="border: 0.5px solid rgba(245,243,239,0.12); padding: 20px;">
+        <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color: var(--actv-gray); margin-bottom:10px;">Eixo 01</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color: rgba(245,243,239,0.9); margin-bottom:10px;">O dia que não para</div>
+        <div style="font-size:13px; color: rgba(245,243,239,0.5); line-height:1.65;">Conteúdo que mostra a peça em contextos reais de transição — não o look, o movimento. Da academia ao almoço, do home office à rua.</div>
+      </div>
+      <div style="border: 0.5px solid rgba(245,243,239,0.12); padding: 20px;">
+        <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color: var(--actv-gray); margin-bottom:10px;">Eixo 02</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color: rgba(245,243,239,0.9); margin-bottom:10px;">Menos peça, mais guarda-roupa</div>
+        <div style="font-size:13px; color: rgba(245,243,239,0.5); line-height:1.65;">Conteúdo editorial que demonstra combinações entre peças da coleção — reforçando a coerência interna e o valor de cada compra.</div>
+      </div>
+      <div style="border: 0.5px solid rgba(245,243,239,0.12); padding: 20px;">
+        <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color: var(--actv-gray); margin-bottom:10px;">Eixo 03</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color: rgba(245,243,239,0.9); margin-bottom:10px;">O que dura</div>
+        <div style="font-size:13px; color: rgba(245,243,239,0.5); line-height:1.65;">Conteúdo que fala de qualidade de construção, tecido e atemporalidade — sem usar vocabulário técnico. Mostrar, não explicar.</div>
+      </div>
+      <div style="border: 0.5px solid rgba(245,243,239,0.12); padding: 20px;">
+        <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color: var(--actv-gray); margin-bottom:10px;">Eixo 04</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color: rgba(245,243,239,0.9); margin-bottom:10px;">Sem tendência, com presença</div>
+        <div style="font-size:13px; color: rgba(245,243,239,0.5); line-height:1.65;">Posicionamento ativo contra a sazonalidade da moda. Conteúdo que celebra a escolha por peças que não dependem de lançamento para funcionar.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="color: var(--actv-gray);">Lançamento em 30/05/2026</div>
+
+    <p class="prose">A data de estreia da nova identidade é uma oportunidade de posicionamento, não apenas de atualização visual. O lançamento deve comunicar uma mudança de fase com clareza — não como rebranding de emergência, mas como amadurecimento natural de uma marca que sempre soube quem era e agora mostra isso. O movimento é de chegada, não de correção.</p>
+
+    <p class="prose">A nova identidade precisa estar presente simultaneamente nos cinco pontos de contato prioritários no dia do lançamento: perfil do Instagram atualizado, embalagem nova disponível na loja física, etiquetas das peças alinhadas ao novo sistema e feed com primeiros posts da nova era visual. A coerência simultânea entre os canais é o que transforma uma mudança de logo em uma declaração de marca.</p>
+  </div>
+
+  <div class="body" style="padding-top: 0;">
+    <div style="height: 56px;"></div>
+
+    <div class="section-title">Síntese estratégica</div>
+
+    <p class="prose">A ACTV tem os ingredientes certos para ocupar um território ainda vazio no mercado brasileiro: athleisure feminino minimalista com identidade visual sofisticada, ticket premium acessível e posicionamento centrado na experiência de vida da cliente — não na tendência da estação. O que faltava era o sistema visual e verbal que tornasse isso legível para quem encontra a marca pela primeira vez.</p>
+
+    <p class="prose">Este documento é a base desse sistema. Ele não prescreve soluções criativas — orienta o ponto de vista a partir do qual todas as decisões criativas serão tomadas. A identidade que nasce aqui deve ser reconhecível em qualquer canal, escalável em qualquer formato e coerente com uma marca que, segundo seu fundador, quer ser descrita com três palavras apenas: moderna, elegante e atemporal.</p>
+
+    <div class="pullquote">
+      <p>A marca não precisa gritar para ter presença. Ela precisa de consistência — e consistência, no mercado de moda, já é um diferencial.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">ACTV</div>
+    <div class="footer-note">Documento de branding — confidencial — maio 2026</div>
+  </div>
+
+</div>
